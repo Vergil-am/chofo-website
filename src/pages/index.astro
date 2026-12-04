@@ -1,0 +1,513 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Intro from '../components/Intro.astro';
+import { Content as WhatsNew } from '../content/whats-new.md';
+
+const RELEASES_PAGE = 'https://github.com/Vergil-am/chofo-releases/releases';
+const REPO_PAGE = 'https://github.com/Vergil-am/chofo-releases';
+
+type Icon = 'phone' | 'tv' | 'desktop';
+
+interface Download {
+  id: string;
+  asset: string;
+  label: string;
+  primary?: boolean;
+}
+
+interface Platform {
+  name: string;
+  icon: Icon;
+  description: string;
+  downloads: Download[];
+}
+
+const platforms: Platform[] = [
+  {
+    name: 'Android',
+    icon: 'phone',
+    description: 'Phones and tablets with Android 7 or newer.',
+    downloads: [
+      { id: 'dl-android', asset: 'android-arm64', label: 'Download APK', primary: true },
+      { id: 'dl-android-32', asset: 'android-arm32', label: 'Older 32-bit phones' },
+    ],
+  },
+  {
+    name: 'Android TV & Google TV',
+    icon: 'tv',
+    description: 'Made for the remote. This APK works on nearly every TV and streaming stick.',
+    downloads: [
+      { id: 'dl-tv', asset: 'android-arm32', label: 'Download APK', primary: true },
+      { id: 'dl-tv-universal', asset: 'android-universal', label: "Doesn't install? Universal APK" },
+    ],
+  },
+  {
+    name: 'Windows',
+    icon: 'desktop',
+    description: 'Windows 10 and 11, 64-bit.',
+    downloads: [{ id: 'dl-windows', asset: 'windows', label: 'Download installer', primary: true }],
+  },
+  {
+    name: 'macOS',
+    icon: 'desktop',
+    description: 'Macs with Apple silicon or Intel.',
+    downloads: [{ id: 'dl-macos', asset: 'macos', label: 'Download disk image', primary: true }],
+  },
+  {
+    name: 'Linux',
+    icon: 'desktop',
+    description: 'Debian, Ubuntu, Mint and other distributions that use .deb packages.',
+    downloads: [{ id: 'dl-linux', asset: 'linux', label: 'Download .deb', primary: true }],
+  },
+];
+
+const features = [
+  {
+    title: 'Press play, pick a stream',
+    text: 'Choose from torrents or direct links that start right away. Add more sources with stream add-ons.',
+  },
+  {
+    title: 'Pick up where you left off',
+    text: 'Continue Watching reopens the exact stream at the right second, and moves on to the next episode when you finish one.',
+  },
+  {
+    title: 'Watch offline',
+    text: 'Download movies and episodes to watch later, without a connection. Downloads carry on after a restart.',
+  },
+  {
+    title: 'Made for the big screen',
+    text: 'On Android TV and Google TV everything works with the remote, from the home screen to the player.',
+  },
+  {
+    title: 'Never miss an episode',
+    text: 'New Episodes and New Anime Episodes rows show what aired this week. Keep track of the rest with your watchlist.',
+  },
+  {
+    title: 'No account needed',
+    text: 'Use it straight away. Sign in only if you want your progress synced across your devices.',
+  },
+];
+---
+
+<Base
+  title="Chofo: movies, shows and anime on every screen"
+  description="Download Chofo for Android, Android TV, Windows, macOS and Linux. Free, no subscription, no account needed."
+>
+  <Intro />
+  <header class="page nav">
+    <a class="brand" href="/" aria-label="Chofo home">
+      <Logo size={34} animated={false} />
+      <span>Chofo</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#whats-new">What's new</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page hero">
+      <Logo size={168} class="hero-logo" />
+      <h1>Your movies and shows.<br /><span class="gradient">On every screen.</span></h1>
+      <p class="hero-lead">
+        Chofo finds a stream for anything you want to watch, on your phone, your TV or your computer. No subscription, no
+        account. Just press play.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download" data-primary-download>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
+            ><path
+              d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+          <span data-primary-label>Download Chofo</span>
+        </a>
+        <a class="btn btn-glass" href="#features">See what it does</a>
+      </div>
+      <p class="hero-note" data-primary-note>Android · Android TV · Windows · macOS · Linux</p>
+    </section>
+
+    <section id="features" class="page section">
+      <h2 class="section-title">Everything you need, nothing you pay for</h2>
+      <p class="section-lead">Built for the plastic-chair home cinema: a good picture, quick to start, and free.</p>
+      <div class="features">
+        {
+          features.map((feature) => (
+            <article class="feature">
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="download" class="page section">
+      <h2 class="section-title">Download</h2>
+      <p class="section-lead">
+        Version <span data-version>0.1.4</span>. Pick your device below. Installing for the first time?
+        See <a href="#install">how to install</a>.
+      </p>
+      <div class="platforms">
+        {
+          platforms.map((platform) => (
+            <article class="platform">
+              <div class="platform-icon" aria-hidden="true">
+                {platform.icon === 'phone' && (
+                  <svg viewBox="0 0 24 24">
+                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+                    <path d="M10.5 18.5h3" />
+                  </svg>
+                )}
+                {platform.icon === 'tv' && (
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2.5" y="4.5" width="19" height="12.5" rx="2" />
+                    <path d="M8 20.5h8M12 17v3.5" />
+                  </svg>
+                )}
+                {platform.icon === 'desktop' && (
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3.5" y="4.5" width="17" height="11" rx="1.5" />
+                    <path d="M1.5 19.5h21" />
+                  </svg>
+                )}
+              </div>
+              <h3>{platform.name}</h3>
+              <p>{platform.description}</p>
+              <div class="platform-downloads">
+                {platform.downloads.map((download) => (
+                  <div class="download">
+                    <a
+                      id={download.id}
+                      class:list={['btn', download.primary ? 'btn-primary' : 'btn-glass']}
+                      href={RELEASES_PAGE}
+                      target="_blank"
+                      rel="noopener"
+                      data-asset={download.asset}
+                    >
+                      {download.label}
+                    </a>
+                    <small data-asset-note={download.id} />
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="iphone-note">Chofo isn't on iPhone or iPad yet.</p>
+    </section>
+
+    <section id="install" class="page section">
+      <h2 class="section-title">How to install</h2>
+      <p class="section-lead">
+        Chofo isn't in the app stores, so your device asks you to confirm the first time. That's normal.
+      </p>
+      <div class="install">
+        <details open>
+          <summary>Android phone or tablet</summary>
+          <ol>
+            <li>Download the APK on your phone and open it.</li>
+            <li>If Android asks, allow your browser to install apps, then go back.</li>
+            <li>Tap <strong>Install</strong>. Updates install over it the same way, and keep your history.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Android TV or Google TV</summary>
+          <ol>
+            <li>
+              Turn on developer options: <strong>Settings › System › About</strong>, then select
+              <strong>Android TV OS build</strong> 7 times.
+            </li>
+            <li>
+              Allow installing apps from the app you'll use (a downloader or file manager app):
+              <strong>Settings › Apps › Security &amp; restrictions › Unknown sources</strong>.
+            </li>
+            <li>
+              Download the APK with that app, from a USB drive, or from a computer with
+              <code>adb install chofo.apk</code>, then open it to install.
+            </li>
+            <li>If it says the app isn't compatible or wasn't installed, use the universal APK instead.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Windows</summary>
+          <ol>
+            <li>Run the installer.</li>
+            <li>
+              If Windows shows "Windows protected your PC", select <strong>More info</strong>, then
+              <strong>Run anyway</strong>.
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>macOS</summary>
+          <ol>
+            <li>Open the disk image and drag Chofo into <strong>Applications</strong>.</li>
+            <li>
+              The first time, macOS may say it can't check the app. Open
+              <strong>System Settings › Privacy &amp; Security</strong> and select <strong>Open Anyway</strong>.
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Linux</summary>
+          <ol>
+            <li>In a terminal, in the folder you downloaded it to: <code>sudo apt install ./chofo*.deb</code></li>
+            <li>Chofo is then in your applications menu.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <section id="whats-new" class="page section">
+      <h2 class="section-title">What's new in 0.1.4</h2>
+      <div class="notes">
+        <WhatsNew />
+      </div>
+      <p><a href={RELEASES_PAGE} target="_blank" rel="noopener">All releases on GitHub →</a></p>
+    </section>
+  </main>
+
+  <footer class="page footer">
+    <Logo size={28} animated={false} />
+    <p>Chofo is free. Made with care, from a plastic chair.</p>
+    <a href={REPO_PAGE} target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</Base>
+
+<script>
+  import { setUpDownloads } from '../scripts/downloads';
+  setUpDownloads();
+</script>
+
+<style>
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 750;
+    font-size: 1.2rem;
+  }
+  .nav nav {
+    display: flex;
+    gap: 24px;
+  }
+  .nav nav a {
+    color: var(--subtext);
+    text-decoration: none;
+    font-weight: 550;
+  }
+  .nav nav a:hover {
+    color: var(--text);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: 64px 80px;
+  }
+  .hero :global(.hero-logo) {
+    filter: drop-shadow(0 18px 48px rgb(203 166 247 / 0.35));
+    margin-bottom: 36px;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    letter-spacing: -0.02em;
+  }
+  .gradient {
+    background: var(--accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    color: var(--subtext);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    max-width: 52ch;
+    margin: 22px 0 34px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .hero-note {
+    color: var(--overlay);
+    font-size: 0.92rem;
+    margin-top: 18px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .feature {
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .feature h3 {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+  .feature p {
+    color: var(--subtext);
+    margin: 0;
+  }
+
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .platform {
+    display: flex;
+    flex-direction: column;
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .platform-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgb(203 166 247 / 0.14);
+    margin-bottom: 16px;
+  }
+  .platform-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--mauve);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .platform h3 {
+    font-size: 1.2rem;
+  }
+  .platform p {
+    color: var(--subtext);
+    margin: 6px 0 20px;
+    flex: 1;
+  }
+  .platform-downloads {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .download {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .download small {
+    color: var(--overlay);
+    font-size: 0.8rem;
+    min-height: 1.2em;
+    overflow-wrap: anywhere;
+  }
+  .iphone-note {
+    color: var(--overlay);
+    margin-top: 24px;
+  }
+
+  .install {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+  }
+  details {
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 14px;
+    padding: 4px 22px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding-block: 14px;
+  }
+  details ol {
+    color: var(--subtext);
+    margin: 0 0 16px;
+    padding-left: 1.2em;
+  }
+  details li + li {
+    margin-top: 6px;
+  }
+
+  .notes {
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: var(--radius);
+    padding: 8px 30px 18px;
+    max-width: 860px;
+    color: var(--subtext);
+  }
+  .notes :global(h2) {
+    color: var(--text);
+    font-size: 1.15rem;
+    margin: 22px 0 8px;
+  }
+  .notes :global(strong) {
+    color: var(--text);
+  }
+  .notes :global(li) {
+    margin-block: 6px;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 36px 48px;
+    border-top: 1px solid var(--surface0);
+    color: var(--overlay);
+    font-size: 0.92rem;
+  }
+  .footer p {
+    margin: 0;
+    flex: 1;
+  }
+
+  @media (max-width: 640px) {
+    .nav nav {
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+    .nav nav a:not([href='#download']) {
+      display: none;
+    }
+    .hero {
+      padding-block: 40px 56px;
+    }
+    .notes {
+      padding-inline: 20px;
+    }
+  }
+</style>

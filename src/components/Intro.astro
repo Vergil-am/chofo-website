@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+
+/**
+ * The app's startup animation, full screen, as the site opens: the keyhole tile pops in, the eye
+ * opens and looks around, the play button appears, then the view zooms in through the keyhole
+ * into the page. Once per visit (not on every page load), never for people who turn motion off,
+ * and a click or key skips it. Without JavaScript it never shows.
+ */
+---
+
+<script is:inline>
+  // Runs before the page is drawn, so the page never flashes before the intro.
+  (function () {
+    try {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || sessionStorage.getItem('chofo-intro')) return;
+      sessionStorage.setItem('chofo-intro', '1');
+    } catch (e) {
+      return;
+    }
+    document.documentElement.classList.add('intro');
+  })();
+</script>
+
+<div class="intro-overlay" aria-hidden="true">
+  <Logo size={140} class="intro-logo" />
+</div>
+
+<script>
+  const root = document.documentElement;
+  const overlay = document.querySelector<HTMLElement>('.intro-overlay');
+
+  function finish() {
+    root.classList.remove('intro', 'intro-skip');
+    overlay?.remove();
+  }
+
+  if (root.classList.contains('intro') && overlay) {
+    // The overlay has faded by 2.52s (see the animations below).
+    const timer = setTimeout(finish, 2550);
+    const skip = () => {
+      clearTimeout(timer);
+      root.classList.add('intro-skip');
+      setTimeout(finish, 220);
+    };
+    overlay.addEventListener('pointerdown', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+  } else {
+    overlay?.remove();
+  }
+</script>
+
+<style>
+  .intro-overlay {
+    display: none;
+  }
+
+  :global(html.intro) {
+    overflow: hidden;
+  }
+
+  :global(html.intro) .intro-overlay {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #11111b;
+    cursor: pointer;
+    animation: intro-fade 0.3s 2.22s linear forwards;
+  }
+
+  /* Zooms into the keyhole's dark lower half, which fills the screen; the overlay fades once it
+     mostly has (as in the app). */
+  :global(html.intro) .intro-overlay :global(.intro-logo) {
+    transform-origin: 50% 66.4%;
+    animation: intro-zoom 0.5s 1.9s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+  }
+
+  :global(html.intro-skip) .intro-overlay {
+    animation: intro-fade 0.2s linear forwards;
+  }
+
+  @keyframes intro-zoom {
+    to {
+      transform: scale(70);
+    }
+  }
+
+  @keyframes intro-fade {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>

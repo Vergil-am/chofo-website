@@ -1,0 +1,132 @@
+/* The app's colours (Catppuccin Mocha), so the site looks like Chofo. */
+:root {
+  --crust: #11111b;
+  --mantle: #181825;
+  --base: #1e1e2e;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --overlay: #7f849c;
+  --subtext: #a6adc8;
+  --text: #cdd6f4;
+  --mauve: #cba6f7;
+  --pink: #f5c2e7;
+  --green: #a6e3a1;
+  --accent: linear-gradient(135deg, var(--mauve), var(--pink));
+
+  --radius: 18px;
+  --page: min(1120px, 100% - 40px);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--crust);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(203 166 247 / 0.16), transparent 70%),
+    var(--crust);
+}
+
+a {
+  color: var(--mauve);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--surface0);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.page {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 72px;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  margin-bottom: 10px;
+}
+
+.section-lead {
+  color: var(--subtext);
+  margin: 0 0 36px;
+  max-width: 60ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--crust);
+  box-shadow: 0 8px 30px rgb(203 166 247 / 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgb(203 166 247 / 0.42);
+}
+
+.btn-glass {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+  color: var(--text);
+}
+
+.btn-glass:hover {
+  background: rgb(255 255 255 / 0.11);
+}
+
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
